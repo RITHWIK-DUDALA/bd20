@@ -1,0 +1,45 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Java build outputs
+build/
+*.class
+
+# Large raw/generated datasets & runtime caches (exclude >100 MB raw dumps & generated Parquet tables)
+data/
+datas/
+datas'/
+padapt_uploads/
+
+# Spark / Hadoop local runtime artifacts & logs
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+
+# Environment secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# IDE, Office temp locks, & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.bak
+~$*.docx
+.DS_Store
+Thumbs.db

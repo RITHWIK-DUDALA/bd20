@@ -1,0 +1,45 @@
+# configs/prereg.yaml — FROZEN AT GATE G3 (2026-12-19)
+# Do not alter objective weights, thresholds, block sizes, or statistical plan
+# without a logged, justified amendment disclosed in the Final Report (Appendix G).
+
+frozen_at: "2026-12-19T22:28:00+05:30"
+gate: "G3"
+reference_codec: snappy
+
+codec_grid: [uncompressed, snappy, gzip, zstd, lz4_raw]
+
+objective_profiles:
+  storage_priority:
+    lambda_write: 0.05
+    lambda_read: 0.05
+  balanced:
+    lambda_write: 0.25
+    lambda_read: 0.50
+
+practical_significance:
+  min_size_reduction_vs_best_fixed: 0.03
+  max_read_time_increase: 0.20
+  max_profile_overhead_vs_write: 0.05
+
+statistics:
+  paired_test: wilcoxon
+  min_blocks_wilcoxon: 20
+  bootstrap_resamples: 10000
+  ci: 0.95
+  correction: holm
+
+block_rows: [100000, 500000, 1000000]
+
+decision_engines:
+  - fixed
+  - rules_v1
+  - tree_v2
+  - entropy_only_tree
+  - oracle
+
+cv: leave_one_dataset_out
+
+# Phase 3 Gate G3 Disclosure (recorded prior to Phase 4/5 adaptive comparisons):
+# Under storage_priority, fixed zstd won 304/304 blocks in Phase 3 cost_table.csv (0% oracle gain over zstd).
+# Under balanced, multi-codec switching occurs on high-entropy regimes (26/304 non-zstd blocks).
+# Phase 4-6 evaluate both vs Spark default (snappy) and vs best fixed codec (zstd) on balanced and storage_priority.
